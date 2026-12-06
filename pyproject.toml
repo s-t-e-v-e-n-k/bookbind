@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bookbind"
+version = "0.1.0"
+description = "Parser for Goodreads library export CSVs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Steve Kowalik", email = "steven@wedontsleep.org" },
+]
+keywords = ["goodreads", "csv", "books", "series", "library"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/s-t-e-v-e-n-k/bookbind"
+
+[tool.ruff]
+line-length = 77
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.tox]
+requires = ["tox>=4.21"]
+env_list = ["lint", "3.11", "3.12", "3.13", "3.14", "3.15"]
+
+[tool.tox.env_run_base]
+deps = ["pytest", "pytest-cov"]
+pass_env = ["COVERAGE_FILE"]
+commands = [
+    ["python", "-m", "pytest", "--cov=bookbind", { replace = "posargs", extend = true }],
+]
+
+[tool.tox.env.lint]
+base_python = ["python3.14"]
+skip_install = true
+deps = ["ruff", "mypy"]
+commands = [
+    ["ruff", "check", "--exit-non-zero-on-fix", "bookbind", "tests"],
+    ["ruff", "format", "--diff", "bookbind", "tests"],
+    ["mypy", "--strict", "bookbind"],
+]

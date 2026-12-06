@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+dist/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+.tox/
+goodreads_library_export.csv
