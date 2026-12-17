@@ -5,7 +5,12 @@ from __future__ import annotations
 import unittest
 from datetime import UTC, datetime
 
-from bookbind.parsing import extract_series_info, parse_date, to_int
+from bookbind.parsing import (
+    extract_series_info,
+    normalize_series_name,
+    parse_date,
+    to_int,
+)
 
 
 class TestToInt(unittest.TestCase):
@@ -106,6 +111,30 @@ class TestSeriesParsing(unittest.TestCase):
         )
         self.assertEqual(extract_series_info(""), (None, None))
         self.assertEqual(extract_series_info(None), (None, None))
+
+    def test_normalize_series_name(self) -> None:
+        self.assertIsNone(normalize_series_name(None))
+        self.assertIsNone(normalize_series_name(""))
+        self.assertIsNone(normalize_series_name("   "))
+        self.assertIsNone(normalize_series_name("---"))
+        self.assertEqual(
+            normalize_series_name("The Porter Sisters"),
+            normalize_series_name("porter sisters"),
+        )
+        self.assertEqual(
+            normalize_series_name("The Fall of the Gas-Lit Empire"),
+            normalize_series_name("Fall of the Gas-Lit Empire"),
+        )
+        self.assertEqual(
+            normalize_series_name("D.I. Kim Stone"), "di kim stone"
+        )
+        self.assertEqual(
+            normalize_series_name("Jack West Jr."), "jack west jr"
+        )
+        self.assertEqual(
+            normalize_series_name("  The   'Earth’s' \"Saga\", - :  "),
+            "earths saga",
+        )
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ FORMAT_IGNORE_RE = re.compile(
     r"edition|audiobook|graphic novel|hardcover|paperback|illustrated",
     re.IGNORECASE,
 )
+_PUNCTUATION_TRANS = str.maketrans("", "", "'’\",.-:")
 
 
 def to_int(val: Any, default: int | None = None) -> int | None:
@@ -67,3 +68,13 @@ def extract_series_info(
             return candidate, None
 
     return None, None
+
+
+def normalize_series_name(name: str | None) -> str | None:
+    """Normalize a series name for consistent matching."""
+    if not name:
+        return None
+    clean = name.lower().strip()
+    clean = clean.removeprefix("the ").strip()
+    clean = clean.translate(_PUNCTUATION_TRANS)
+    return " ".join(clean.split()) or None

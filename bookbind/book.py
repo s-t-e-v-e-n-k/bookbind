@@ -11,6 +11,7 @@ from typing import Any
 
 from .parsing import (
     extract_series_info,
+    normalize_series_name,
     parse_date,
     to_float,
     to_int,
@@ -39,10 +40,12 @@ class Book:
 
     series_name: str | None = field(init=False)
     series_num: float | None = field(init=False)
+    series_key: str | None = field(init=False)
 
     def __post_init__(self) -> None:
         self.author = " ".join(self.author.split())
         self.series_name, self.series_num = extract_series_info(self.title)
+        self.series_key = normalize_series_name(self.series_name)
 
     @classmethod
     def from_csv_row(cls, row: Mapping[str | None, Any]) -> Book:

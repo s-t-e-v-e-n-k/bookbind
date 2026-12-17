@@ -56,6 +56,7 @@ class TestBookFromCsvRow(unittest.TestCase):
         self.assertEqual(book.orig_pub_year, 2006)
         self.assertEqual(book.series_name, "The Broken Earth")
         self.assertEqual(book.series_num, 1.0)
+        self.assertEqual(book.series_key, "broken earth")
         self.assertEqual(
             book.link, "https://www.goodreads.com/book/show/20518872"
         )
@@ -135,6 +136,23 @@ class TestBookProperties(unittest.TestCase):
         self.assertIsNone(unknown.pub_year)
         self.assertIsNone(unknown.first_pub_year)
         self.assertFalse(unknown.is_published(2026))
+
+    def test_series_key_normalization(self) -> None:
+        b1 = Book(title="Book 1 (The Porter Sisters, #1)")
+        b2 = Book(title="Book 2 (Porter Sisters, #2)")
+        self.assertEqual(b1.series_name, "The Porter Sisters")
+        self.assertEqual(b2.series_name, "Porter Sisters")
+        self.assertEqual(b1.series_key, "porter sisters")
+        self.assertEqual(b1.series_key, b2.series_key)
+
+        b3 = Book(title="Silent Scream (D.I. Kim Stone, #1)")
+        b4 = Book(title="Evil Games (DI Kim Stone, #2)")
+        self.assertEqual(b3.series_key, "di kim stone")
+        self.assertEqual(b3.series_key, b4.series_key)
+
+        standalone = Book(title="Standalone Novel")
+        self.assertIsNone(standalone.series_name)
+        self.assertIsNone(standalone.series_key)
 
 
 if __name__ == "__main__":
