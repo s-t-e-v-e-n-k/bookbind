@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "bookbind"
-version = "0.1.1"
+dynamic = ["version"]
 description = "Parser for Goodreads library export CSVs."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -29,6 +29,9 @@ dependencies = []
 
 [project.urls]
 Source = "https://github.com/s-t-e-v-e-n-k/bookbind"
+
+[tool.hatch.version]
+path = "bookbind/__init__.py"
 
 [tool.ruff]
 line-length = 77
